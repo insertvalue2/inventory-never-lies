@@ -1,0 +1,101 @@
+/* 수정본 읽기 테마 (2026-12-10). 원본 book CSS 뒤에 불러 색과 글꼴 토큰만 덮어쓴다. 이 파일을 빼면 원본 모양으로 돌아간다. */
+:root {
+  /* 글꼴: 본문을 화면에서 읽기 편한 고딕(Pretendard)으로, 크기와 줄 간격을 키움 */
+  --font-book: 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
+  --font-book-num: 'Pretendard','Noto Sans KR',sans-serif;
+  --font-book-code: 'D2Coding','Cascadia Mono','Consolas','Pretendard',monospace;
+  --book-font-size: 17px;
+  --book-leading: 1.8;
+  --book-small-size: 14.5px;
+  --book-h2-size: 30px;
+  --book-h3-size: 22px;
+  --book-h4-size: 17.5px;
+  --font-size-sm: 13.5px;
+  --font-size-xs: 12px;
+  --code-line: 23px;
+  --book-ln-size: 11px;
+  --book-paper-w: 900px;
+
+  /* 색: 따뜻한 종이 바탕 + 짙은 남색 글자 + 파랑 강조 하나 */
+  --theme-accent: #2456c8;
+  --theme-accent-deep: #1c2f55;
+  --theme-accent-soft: #e9f0fc;
+  --theme-accent-line: #c9d9f6;
+  --book-page-bg: #f1ede4;
+  --color-bg: #fffdf9;
+  --color-surface: #fffdf9;
+  --color-soft: #f3eee3;
+  --color-inverse-bg: var(--theme-accent-deep);
+  --color-line: var(--theme-accent-deep);
+  --color-muted: #667085;
+  --color-sub: #475069;
+  --book-ink: #23272f;
+  --book-head-ink: #16233f;
+  --book-sub-ink: #37415a;
+  --book-muted: #667085;
+  --book-caption-ink: #566078;
+  --book-num-ink: #d3e0f8;
+  --book-rule: #d8d1c2;
+  --book-rule-soft: #e2dccf;
+  --book-rule-faint: #ebe6da;
+  --book-h2-rule: 5px solid var(--theme-accent-line);
+  --book-table-head: var(--theme-accent-soft);
+  --book-inline-code-bg: #eef2f9;
+
+  /* 코드: 옅은 바탕 위에 역할별 색 */
+  --code-bg: #f6f8fb;
+  --code-rule: #c5d0e3;
+  --code-ln: #8a94a6;
+  --code-text: #23272f;
+  --code-output: #2f3848;
+  --code-keyword: #1d4ed8;
+  --code-string: #0b7a53;
+  --code-comment: #6b7280;
+  --code-function: #7c3aed;
+  --code-class: #7c3aed;
+  --code-constant: #b45309;
+  --code-tag: #1d4ed8;
+}
+
+/* 한글은 낱말 단위로 줄을 바꾸고, 문단 사이를 넉넉히 */
+.chapter p, .chapter li, .preface p { word-break: keep-all; overflow-wrap: break-word; letter-spacing: -0.01em; }
+.chapter p { margin-bottom: 1em; }
+.chapter li + li { margin-top: .35em; }
+
+/* 장 머리: 큰 번호와 제목 */
+.chapter-num { font-weight: 800; letter-spacing: -2px; }
+.eyebrow { color: var(--theme-accent); font-weight: 700; }
+
+/* 절 제목: 왼쪽 강조 막대 */
+.chapter h3, .chapter > h2:not(.chapter-num + h2), .preface h2 { border-top: 0; padding-top: 0; margin-top: 2.4em; padding-left: 12px; border-left: 5px solid var(--theme-accent); line-height: 1.4; }
+.chapter h4, .chapter h5 { color: var(--theme-accent-deep); }
+
+/* 처음 나오는 용어(굵은 글씨)가 눈에 띄게 */
+.chapter strong { color: var(--theme-accent-deep); background: linear-gradient(transparent 62%, #fdeaa7 62%); font-weight: 700; }
+.chapter th strong, .chapter h2 strong, .chapter h3 strong { background: none; }
+
+/* 링크와 본문 속 코드 */
+.chapter a { color: var(--theme-accent); text-underline-offset: 3px; }
+:not(pre) > code { padding: 1px 5px; border-radius: 4px; color: #1b3a7a; font-size: .88em; }
+
+/* 인용(노트)과 팁: 옅은 바탕 상자 */
+blockquote, .book-tip { border: 0; border-left: 4px solid var(--theme-accent); border-radius: 0 8px 8px 0; background: var(--theme-accent-soft); padding: 14px 18px; color: var(--book-sub-ink); }
+
+/* 표 */
+table { font-size: var(--book-small-size); }
+th { color: var(--book-head-ink); border-bottom: 2px solid var(--theme-accent-line); }
+tbody tr:nth-child(even) { background: #faf8f2; }
+
+/* 코드 상자 */
+.code-wrap { border: 1px solid var(--code-rule); border-radius: 8px; overflow: hidden; }
+.code-label { padding: 0 12px; background: #eef2f9; color: var(--theme-accent-deep); }
+pre { padding-right: 14px; }
+
+/* 그림 설명 */
+.book-figure figcaption { text-align: center; border-top: 0; }
+
+/* 목차 */
+.toc { background: #fbf8f1; }
+.toc a { font-size: 13.5px; }
+.toc a[aria-current="true"] { font-weight: 700; }
+.book-bar { background: #fbf8f1; }
