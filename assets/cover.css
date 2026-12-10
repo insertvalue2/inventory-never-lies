@@ -1,38 +1,41 @@
-/* 표지 전용 스타일 (index.html 에서만 로드). 기존 장(chapters/*.html) 및 print.html 에는 영향을 주지 않는다. */
+/* 표지 전용 스타일 (index.html 에서만 로드). 기존 장(chapters/*.html) 및 print.html 에는 영향을 주지 않는다.
+   컨테이너 쿼리 + 미디어 쿼리를 함께 사용해 PC · 태블릿(목차 펼침/접힘) · 모바일 모든 화면에 자연스럽게 대응한다. */
 
 .cover-shell {
-  max-width: var(--book-paper-w, 900px);
+  container-type: inline-size;
+  container-name: cover;
+  max-width: var(--book-paper-w, 880px);
   margin: 0 auto var(--book-paper-gap, 28px);
 }
 
 /* 종이 카드 공통 */
 .cover-card {
   position: relative;
-  background: var(--color-bg, #fffdf9);
-  border: 1px solid var(--book-rule-soft, #e2dccf);
+  background: var(--color-bg, #fffdf8);
+  border: 1px solid var(--book-rule-soft, #e4ded1);
   border-radius: 14px;
   box-shadow: 0 12px 32px -20px rgba(22, 35, 63, 0.22), 0 2px 6px rgba(22, 35, 63, 0.05);
   overflow: hidden;
 }
 
 .cover-card + .cover-card {
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
-/* 상단 얇은 강조선 */
+/* 상단 강조선 */
 .cover-hero-card::before {
   content: "";
   display: block;
   height: 4px;
-  background: linear-gradient(90deg, #16233f 0%, #2456c8 55%, #e6a84a 100%);
+  background: linear-gradient(90deg, #16233f 0%, #2456c8 58%, #e4ab54 100%);
 }
 
 .cover-hero {
   display: grid;
-  grid-template-columns: 316px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: 306px minmax(0, 1fr);
+  gap: 38px;
   align-items: center;
-  padding: 44px 46px 46px;
+  padding: 42px 44px 44px;
 }
 
 /* ── 왼쪽: 실물 양장 표지 목업 ── */
@@ -45,7 +48,7 @@
 .book-jacket {
   position: relative;
   width: 100%;
-  max-width: 316px;
+  max-width: 306px;
   aspect-ratio: 3 / 4;
   border-radius: 3px 12px 12px 3px;
   overflow: hidden;
@@ -73,7 +76,6 @@
   object-position: center;
 }
 
-/* 책등(스파인) 접힘 음영 및 종이 광택 */
 .book-jacket__spine {
   position: absolute;
   inset: 0;
@@ -99,13 +101,12 @@
     );
 }
 
-/* 표지 위 타이포그래피 */
 .book-jacket__top {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  padding: 24px 22px 16px 28px;
+  padding: 23px 20px 16px 26px;
   color: #fffdf7;
   pointer-events: none;
 }
@@ -134,7 +135,7 @@
   margin: 0;
   font-family: 'MaruBuri', serif;
   font-weight: 700;
-  font-size: 27px;
+  font-size: 26px;
   line-height: 1.24;
   letter-spacing: -0.03em;
   color: #fffdf7;
@@ -181,7 +182,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 15px;
 }
 
 .cover-badge-row {
@@ -201,7 +202,7 @@
 }
 
 .cover-pill--accent {
-  background: var(--theme-accent-soft, #e9f0fc);
+  background: var(--theme-accent-soft, #eef4fd);
   color: var(--theme-accent, #2456c8);
   border: 1px solid var(--theme-accent-line, #c9d9f6);
 }
@@ -220,7 +221,7 @@
   margin: 0;
   font-family: 'MaruBuri', serif;
   font-weight: 700;
-  font-size: 35px;
+  font-size: 34px;
   line-height: 1.24;
   letter-spacing: -0.03em;
   color: var(--book-head-ink, #16233f);
@@ -237,6 +238,7 @@
 .cover-author {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 10px 0 0;
   font: 600 14px/1.4 var(--font-book, sans-serif);
@@ -254,7 +256,7 @@
 .cover-author__name {
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--theme-accent-deep, #1c2f55);
+  color: var(--theme-accent-deep, #16233f);
 }
 
 .cover-author__role {
@@ -265,7 +267,7 @@
 
 .cover-lead {
   margin: 0;
-  font: 400 15.5px/1.75 var(--font-book, sans-serif);
+  font: 400 15.2px/1.76 var(--font-book, sans-serif);
   color: var(--book-sub-ink, #37415a);
   word-break: keep-all;
 }
@@ -274,9 +276,9 @@
 .cover-hook {
   padding: 14px 16px;
   border-radius: 10px;
-  background: #f6f4ee;
+  background: #f7f4ec;
   border: 1px solid #e4decb;
-  border-left: 4px solid var(--theme-accent-deep, #1c2f55);
+  border-left: 4px solid var(--theme-accent-deep, #16233f);
 }
 
 .cover-hook__code {
@@ -286,7 +288,7 @@
   border-radius: 7px;
   background: #16233f;
   color: #e8eefc;
-  font: 400 12.5px/1.6 var(--font-book-code, monospace);
+  font: 400 12.4px/1.6 var(--font-book-code, monospace);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -297,7 +299,7 @@
 
 .cover-hook__quote {
   margin: 0;
-  font: 600 14px/1.55 var(--font-book, sans-serif);
+  font: 600 13.8px/1.55 var(--font-book, sans-serif);
   color: var(--book-head-ink, #16233f);
   word-break: keep-all;
 }
@@ -320,21 +322,22 @@
 .cover-stat {
   padding: 10px 12px;
   border-radius: 8px;
-  background: #faf8f3;
+  background: #faf8f2;
   border: 1px solid #eae4d6;
 }
 
 .cover-stat__num {
   display: block;
-  font: 800 17px/1.2 var(--font-book, sans-serif);
-  color: var(--theme-accent-deep, #1c2f55);
+  font: 800 16.5px/1.2 var(--font-book, sans-serif);
+  color: var(--theme-accent-deep, #16233f);
 }
 
 .cover-stat__label {
   display: block;
   margin-top: 3px;
-  font: 500 12px/1.3 var(--font-book, sans-serif);
+  font: 500 12px/1.35 var(--font-book, sans-serif);
   color: var(--book-muted, #667085);
+  word-break: keep-all;
 }
 
 /* CTA 버튼 */
@@ -359,9 +362,9 @@
 }
 
 .cover-btn--primary {
-  background: var(--theme-accent-deep, #1c2f55);
-  color: #fffdf9;
-  box-shadow: 0 8px 18px -8px rgba(28, 47, 85, 0.55);
+  background: var(--theme-accent-deep, #16233f);
+  color: #fffdf8;
+  box-shadow: 0 8px 18px -8px rgba(22, 35, 63, 0.55);
 }
 
 .cover-btn--primary:hover {
@@ -372,19 +375,19 @@
 
 .cover-btn--ghost {
   background: transparent;
-  color: var(--theme-accent-deep, #1c2f55);
+  color: var(--theme-accent-deep, #16233f);
   border: 1.5px solid var(--book-rule, #d8d1c2);
 }
 
 .cover-btn--ghost:hover {
-  background: var(--theme-accent-soft, #e9f0fc);
+  background: var(--theme-accent-soft, #eef4fd);
   border-color: var(--theme-accent-line, #c9d9f6);
   color: var(--theme-accent, #2456c8);
 }
 
 /* ── 하단 섹션 카드 (등장인물 / 28일의 여정) ── */
 .cover-section {
-  padding: 34px 44px 38px;
+  padding: 32px 42px 36px;
 }
 
 .cover-section__head {
@@ -394,14 +397,14 @@
   gap: 16px;
   margin-bottom: 20px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--book-rule-faint, #ebe6da);
+  border-bottom: 1px solid var(--book-rule-faint, #ece7dc);
 }
 
 .cover-section__title {
   margin: 0;
   padding-left: 12px;
   border-left: 4px solid var(--theme-accent, #2456c8);
-  font: 800 19px/1.35 var(--font-book, sans-serif);
+  font: 800 18.5px/1.35 var(--font-book, sans-serif);
   color: var(--book-head-ink, #16233f);
   letter-spacing: -0.02em;
 }
@@ -443,8 +446,8 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: var(--theme-accent-deep, #1c2f55);
-  color: #fffdf9;
+  background: var(--theme-accent-deep, #16233f);
+  color: #fffdf8;
   font: 700 14px/1 'MaruBuri', serif;
 }
 
@@ -476,7 +479,7 @@
 }
 
 .cast-item--lead .cast-role {
-  background: var(--theme-accent-soft, #e9f0fc);
+  background: var(--theme-accent-soft, #eef4fd);
   color: var(--theme-accent, #2456c8);
 }
 
@@ -500,7 +503,7 @@
   gap: 6px;
   padding: 16px 18px;
   border-radius: 10px;
-  background: #fffdf9;
+  background: #fffdf8;
   border: 1px solid #e4decb;
   text-decoration: none;
   color: inherit;
@@ -547,12 +550,12 @@
 
 /* 저작권 · 판권 안내 */
 .cover-copyright {
-  margin-top: 24px;
-  padding: 18px 26px;
+  margin-top: 22px;
+  padding: 18px 24px;
   border-radius: 12px;
   background: #f8f5ec;
   border: 1px solid #e2dccb;
-  border-left: 4px solid var(--theme-accent-deep, #1c2f55);
+  border-left: 4px solid var(--theme-accent-deep, #16233f);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -575,17 +578,43 @@
 
 /* 표지 하단 네비게이션 정렬 */
 .cover-nav {
-  max-width: var(--book-paper-w, 900px);
-  margin: 26px auto 0;
-  padding: 16px 6px 4px;
+  max-width: var(--book-paper-w, 880px);
+  margin: 24px auto 0;
+  padding: 18px 6px 6px;
 }
 
-/* ── 반응형 ── */
-@media (max-width: 960px) {
+/* =========================================================
+   컨테이너 기반 반응형 (목차 열림/닫힘과 태블릿 폭에 자동 적응)
+   ========================================================= */
+@container cover (max-width: 780px) {
   .cover-hero {
-    grid-template-columns: 264px minmax(0, 1fr);
-    gap: 28px;
-    padding: 34px 32px 36px;
+    grid-template-columns: 244px minmax(0, 1fr);
+    gap: 26px;
+    padding: 32px 28px 34px;
+  }
+
+  .book-jacket__title {
+    font-size: 21.5px;
+  }
+
+  .cover-heading h1 {
+    font-size: 28px;
+  }
+
+  .cover-section {
+    padding: 26px 26px 30px;
+  }
+}
+
+@container cover (max-width: 660px) {
+  .cover-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 28px 22px 30px;
+  }
+
+  .book-jacket {
+    max-width: 264px;
   }
 
   .book-jacket__title {
@@ -593,27 +622,11 @@
   }
 
   .cover-heading h1 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .cover-section {
-    padding: 28px 30px 32px;
-  }
-}
-
-@media (max-width: 780px) {
-  .cover-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 28px 22px 30px;
-  }
-
-  .book-jacket {
-    max-width: 280px;
-  }
-
-  .cover-section {
-    padding: 24px 20px 26px;
+    padding: 24px 22px 26px;
   }
 
   .cover-section__head {
@@ -625,15 +638,49 @@
   .roadmap-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@container cover (max-width: 440px) {
+  .cover-hero {
+    padding: 22px 16px 24px;
+    gap: 22px;
+  }
+
+  .book-jacket {
+    max-width: 236px;
+  }
+
+  .book-jacket__title {
+    font-size: 21px;
+  }
+
+  .cover-heading h1 {
+    font-size: 25px;
+  }
+
+  .cover-tagline {
+    font-size: 15px;
+  }
+
+  .cover-lead {
+    font-size: 14.5px;
+  }
 
   .cover-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
   }
-}
 
-@media (max-width: 480px) {
-  .cover-stats {
-    grid-template-columns: minmax(0, 1fr);
+  .cover-stat {
+    padding: 9px 8px;
+  }
+
+  .cover-stat__num {
+    font-size: 14.5px;
+  }
+
+  .cover-stat__label {
+    font-size: 11px;
   }
 
   .cover-actions {
@@ -642,5 +689,39 @@
 
   .cover-btn {
     width: 100%;
+    height: 46px;
+  }
+
+  .cover-section {
+    padding: 22px 16px 24px;
+  }
+
+  .cover-copyright {
+    padding: 15px 16px;
+  }
+}
+
+/* =========================================================
+   모바일 뷰포트 (<= 720px) 여백 보정
+   ========================================================= */
+@media (max-width: 720px) {
+  .cover-shell {
+    padding: 16px 14px 4px;
+    margin-bottom: 8px;
+    background: var(--book-page-bg, #eee9df);
+  }
+
+  .cover-card {
+    border-radius: 12px;
+  }
+
+  .cover-card + .cover-card {
+    margin-top: 16px;
+  }
+
+  .cover-nav {
+    margin: 0;
+    padding: 16px 16px 8px;
+    background: var(--color-bg, #fffdf8);
   }
 }

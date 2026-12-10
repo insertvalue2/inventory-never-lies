@@ -1,101 +1,817 @@
-/* 수정본 읽기 테마 (2026-12-10). 원본 book CSS 뒤에 불러 색과 글꼴 토큰만 덮어쓴다. 이 파일을 빼면 원본 모양으로 돌아간다. */
+/* 수정본 읽기 테마 (2026-12-11 리디자인).
+   원본 book CSS 뒤에 로드되어 전체 28개 장과 표지의 색상·타이포그래피·반응형 레이아웃을 제어한다.
+   HTML 원고 파일을 수정하지 않으며, GitHub Pages 정적 배포(상대 경로·로컬 폰트·CSP 준수)에 최적화되어 있다. */
+
 :root {
-  /* 글꼴: 본문을 화면에서 읽기 편한 고딕(Pretendard)으로, 크기와 줄 간격을 키움 */
-  --font-book: 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
-  --font-book-num: 'Pretendard','Noto Sans KR',sans-serif;
-  --font-book-code: 'D2Coding','Cascadia Mono','Consolas','Pretendard',monospace;
-  --book-font-size: 17px;
-  --book-leading: 1.8;
-  --book-small-size: 14.5px;
+  /* 글꼴 */
+  --font-book: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-book-display: 'MaruBuri', Georgia, serif;
+  --font-book-num: 'MaruBuri', Georgia, serif;
+  --font-book-code: 'D2Coding', 'Cascadia Mono', 'Consolas', 'Pretendard', monospace;
+
+  /* 크기와 행간 (PC 기본) */
+  --book-font-size: 16.5px;
+  --book-leading: 1.84;
+  --book-small-size: 14px;
   --book-h2-size: 30px;
-  --book-h3-size: 22px;
-  --book-h4-size: 17.5px;
+  --book-h3-size: 21px;
+  --book-h4-size: 17px;
+  --book-num-size: 64px;
   --font-size-sm: 13.5px;
   --font-size-xs: 12px;
-  --code-line: 23px;
+  --code-line: 22.5px;
   --book-ln-size: 11px;
-  --book-paper-w: 900px;
 
-  /* 색: 따뜻한 종이 바탕 + 짙은 남색 글자 + 파랑 강조 하나 */
+  /* 레이아웃 폭과 패딩 */
+  --panel-w: 276px;
+  --book-bar-h: 48px;
+  --book-paper-w: 880px;
+  --book-paper-pad-y: 48px;
+  --book-paper-pad-x: 54px;
+  --book-reading-pad: 32px 40px 56px;
+
+  /* 컬러 시스템: 따뜻한 서적 종이톤 + 짙은 남색 + 코발트 강조 + 은은한 앰버 */
   --theme-accent: #2456c8;
-  --theme-accent-deep: #1c2f55;
-  --theme-accent-soft: #e9f0fc;
+  --theme-accent-deep: #16233f;
+  --theme-accent-mid: #1c2f55;
+  --theme-accent-soft: #eef4fd;
   --theme-accent-line: #c9d9f6;
-  --book-page-bg: #f1ede4;
-  --color-bg: #fffdf9;
-  --color-surface: #fffdf9;
+  --theme-warm-bg: #f8f4ea;
+  --theme-warm-line: #e4dcc8;
+  --theme-warm-ink: #8f5716;
+
+  --book-page-bg: #eee9df;
+  --color-bg: #fffdf8;
+  --color-surface: #fffdf8;
   --color-soft: #f3eee3;
   --color-inverse-bg: var(--theme-accent-deep);
   --color-line: var(--theme-accent-deep);
   --color-muted: #667085;
   --color-sub: #475069;
-  --book-ink: #23272f;
+
+  --book-ink: #222731;
   --book-head-ink: #16233f;
   --book-sub-ink: #37415a;
   --book-muted: #667085;
   --book-caption-ink: #566078;
-  --book-num-ink: #d3e0f8;
+  --book-num-ink: #dce5f5;
   --book-rule: #d8d1c2;
-  --book-rule-soft: #e2dccf;
-  --book-rule-faint: #ebe6da;
-  --book-h2-rule: 5px solid var(--theme-accent-line);
-  --book-table-head: var(--theme-accent-soft);
+  --book-rule-soft: #e4ded1;
+  --book-rule-faint: #ece7dc;
+  --book-h2-rule: 3px solid var(--theme-accent-line);
+  --book-table-head: #eef3fb;
   --book-inline-code-bg: #eef2f9;
 
-  /* 코드: 옅은 바탕 위에 역할별 색 */
-  --code-bg: #f6f8fb;
-  --code-rule: #c5d0e3;
+  /* 코드 하이라이트 */
+  --code-bg: #f6f8fc;
+  --code-rule: #cfd9ea;
   --code-ln: #8a94a6;
-  --code-text: #23272f;
-  --code-output: #2f3848;
+  --code-text: #1f2937;
+  --code-output: #334155;
   --code-keyword: #1d4ed8;
   --code-string: #0b7a53;
   --code-comment: #6b7280;
-  --code-function: #7c3aed;
-  --code-class: #7c3aed;
+  --code-function: #6d28d9;
+  --code-class: #6d28d9;
   --code-constant: #b45309;
   --code-tag: #1d4ed8;
 }
 
-/* 한글은 낱말 단위로 줄을 바꾸고, 문단 사이를 넉넉히 */
-.chapter p, .chapter li, .preface p { word-break: keep-all; overflow-wrap: break-word; letter-spacing: -0.01em; }
-.chapter p { margin-bottom: 1em; }
-.chapter li + li { margin-top: .35em; }
+/* 기본 텍스트 렌더링 품질 */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
 
-/* 장 머리: 큰 번호와 제목 */
-.chapter-num { font-weight: 800; letter-spacing: -2px; }
-.eyebrow { color: var(--theme-accent); font-weight: 700; }
+body {
+  background: var(--book-page-bg);
+  color: var(--book-ink);
+  -webkit-font-smoothing: antialiased;
+}
 
-/* 절 제목: 왼쪽 강조 막대 */
-.chapter h3, .chapter > h2:not(.chapter-num + h2), .preface h2 { border-top: 0; padding-top: 0; margin-top: 2.4em; padding-left: 12px; border-left: 5px solid var(--theme-accent); line-height: 1.4; }
-.chapter h4, .chapter h5 { color: var(--theme-accent-deep); }
+/* ── 상단 바 & 좌측 목차 ── */
+.book-bar {
+  background: #faf7f0;
+  border-bottom: 1px solid var(--book-rule-soft);
+  padding: 0 18px;
+  gap: 14px;
+  z-index: 20;
+}
 
-/* 처음 나오는 용어(굵은 글씨)가 눈에 띄게 */
-.chapter strong { color: var(--theme-accent-deep); background: linear-gradient(transparent 62%, #fdeaa7 62%); font-weight: 700; }
-.chapter th strong, .chapter h2 strong, .chapter h3 strong { background: none; }
+.book-bar__title {
+  font-family: var(--font-book-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+  color: var(--book-head-ink);
+}
 
-/* 링크와 본문 속 코드 */
-.chapter a { color: var(--theme-accent); text-underline-offset: 3px; }
-:not(pre) > code { padding: 1px 5px; border-radius: 4px; color: #1b3a7a; font-size: .88em; }
+.toc-toggle {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-color: var(--book-rule);
+  color: var(--theme-accent-deep);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
 
-/* 인용(노트)과 팁: 옅은 바탕 상자 */
-blockquote, .book-tip { border: 0; border-left: 4px solid var(--theme-accent); border-radius: 0 8px 8px 0; background: var(--theme-accent-soft); padding: 14px 18px; color: var(--book-sub-ink); }
+.toc-toggle[aria-expanded="true"],
+.toc-toggle[aria-expanded="true"]:hover:not(:disabled) {
+  background: var(--theme-accent-deep);
+  border-color: var(--theme-accent-deep);
+  color: #fffdf8;
+}
 
-/* 표 */
-table { font-size: var(--book-small-size); }
-th { color: var(--book-head-ink); border-bottom: 2px solid var(--theme-accent-line); }
-tbody tr:nth-child(even) { background: #faf8f2; }
+.toc {
+  background: #faf7f0;
+  border-right: 1px solid var(--book-rule-soft);
+  padding: 20px 12px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: #d6cfc0 transparent;
+}
 
-/* 코드 상자 */
-.code-wrap { border: 1px solid var(--code-rule); border-radius: 8px; overflow: hidden; }
-.code-label { padding: 0 12px; background: #eef2f9; color: var(--theme-accent-deep); }
-pre { padding-right: 14px; }
+.toc::-webkit-scrollbar {
+  width: 6px;
+}
 
-/* 그림 설명 */
-.book-figure figcaption { text-align: center; border-top: 0; }
+.toc::-webkit-scrollbar-thumb {
+  background: #d6cfc0;
+  border-radius: 999px;
+}
 
-/* 목차 */
-.toc { background: #fbf8f1; }
-.toc a { font-size: 13.5px; }
-.toc a[aria-current="true"] { font-weight: 700; }
-.book-bar { background: #fbf8f1; }
+.toc .caption {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #7a8191;
+}
+
+.toc-title {
+  font-family: var(--font-book-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--book-head-ink);
+  margin: 10px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--book-rule-faint);
+}
+
+.toc a {
+  height: auto;
+  min-height: 34px;
+  margin: 2px 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13.2px;
+  line-height: 1.45;
+  color: #363e4f;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.toc a:hover {
+  background: #efeae0;
+  color: var(--book-head-ink);
+}
+
+.toc a[aria-current="true"] {
+  background: var(--theme-accent-deep);
+  color: #fffdf8;
+  font-weight: 700;
+}
+
+.toc footer {
+  margin-top: 14px;
+  padding: 12px 10px 4px;
+  border-top: 1px solid var(--book-rule-faint);
+  color: var(--book-muted);
+}
+
+/* ── 본문 종이 카드 ── */
+.reading {
+  background: var(--book-page-bg);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #cfc8b8 transparent;
+}
+
+.book-head,
+.preface,
+.chapter {
+  background: var(--color-bg);
+  border: 1px solid var(--book-rule-soft);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -22px rgba(22, 35, 63, 0.2), 0 2px 6px rgba(22, 35, 63, 0.04);
+  overflow: hidden;
+}
+
+.chapter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #16233f 0%, #2456c8 60%, #e4ab54 100%);
+}
+
+/* ── 장 머리 & 타이포그래피 ── */
+.eyebrow {
+  padding-top: 4px;
+  color: var(--theme-accent);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.chapter-num {
+  top: 34px;
+  right: var(--book-paper-pad-x);
+  font-family: var(--font-book-num);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--book-num-ink);
+  opacity: 0.9;
+}
+
+.chapter > .chapter-num + h2,
+.chapter > .chapter-num + .review-block > h2 {
+  font-family: var(--font-book-display);
+  font-weight: 700;
+  font-size: var(--book-h2-size);
+  line-height: 1.34;
+  letter-spacing: -0.03em;
+  color: var(--book-head-ink);
+  margin: 10px 0 28px;
+  padding: 4px calc(var(--book-num-size) * 1.35) 22px 0;
+  border-bottom: 2px solid var(--book-rule-faint);
+  word-break: keep-all;
+}
+
+/* 본문 문단과 목록 */
+.chapter p,
+.chapter li,
+.preface p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  letter-spacing: -0.012em;
+}
+
+.chapter p {
+  margin-bottom: 1.05em;
+}
+
+.chapter ul,
+.chapter ol {
+  margin: 0 0 1.15em;
+  padding-left: 1.35em;
+}
+
+.chapter li + li {
+  margin-top: 0.42em;
+}
+
+/* 절 / 소절 제목 */
+.chapter h3,
+.chapter > h2:not(.chapter-num + h2),
+.preface h2 {
+  border-top: 0;
+  padding-top: 0;
+  margin: 2.6em 0 0.85em;
+  padding-left: 13px;
+  border-left: 4px solid var(--theme-accent);
+  font-size: var(--book-h3-size);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: var(--book-head-ink);
+  word-break: keep-all;
+}
+
+.chapter h4,
+.chapter h5 {
+  margin: 1.9em 0 0.65em;
+  font-size: var(--book-h4-size);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--theme-accent-mid);
+  word-break: keep-all;
+}
+
+/* 핵심 용어 강조: 과하지 않고 고급스러운 따뜻한 앰버 밑줄 */
+.chapter strong {
+  color: var(--book-head-ink);
+  background: linear-gradient(transparent 68%, rgba(240, 200, 118, 0.46) 68%);
+  font-weight: 700;
+  padding: 0 1px;
+}
+
+.chapter th strong,
+.chapter h2 strong,
+.chapter h3 strong,
+.chapter .book-tip strong,
+.chapter blockquote strong {
+  background: none;
+  padding: 0;
+}
+
+/* 링크 & 인라인 코드 */
+.chapter a {
+  color: var(--theme-accent);
+  text-underline-offset: 3px;
+}
+
+:not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--book-inline-code-bg);
+  color: #1b3a7a;
+  font-size: 0.86em;
+  border: 1px solid #dfe7f5;
+  word-break: break-word;
+}
+
+/* ── "이 장에서 가져갈 것" 핵심 요약 박스 (.book-tip): 본문보다 작고 단정하게 ── */
+.book-tip {
+  margin: 0 0 28px;
+  padding: 16px 20px 17px;
+  gap: 10px;
+  border: 1px solid #dbe5f6;
+  border-left: 4px solid var(--theme-accent);
+  border-radius: 10px;
+  background: #f5f8fd;
+  color: #33405a;
+}
+
+.book-tip__label {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--theme-accent-deep);
+  color: #fffdf8;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.book-tip__body {
+  font-size: 14px;
+  line-height: 1.66;
+  color: #33405a;
+}
+
+.book-tip__body p,
+.book-tip__body li {
+  font-size: 14px;
+  line-height: 1.66;
+  letter-spacing: -0.01em;
+}
+
+.book-tip__body ul,
+.book-tip__body ol {
+  margin: 2px 0 0;
+  padding-left: 1.25em;
+}
+
+.book-tip__body li + li {
+  margin-top: 6px;
+}
+
+/* ── 인용문 / 개발 노트 메모 (blockquote) ── */
+blockquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--theme-warm-line);
+  border-left: 4px solid var(--theme-accent-mid);
+  border-radius: 0 10px 10px 0;
+  background: var(--theme-warm-bg);
+  color: var(--book-sub-ink);
+  font-size: 15.2px;
+  line-height: 1.74;
+}
+
+blockquote p:last-child,
+blockquote ol:last-child,
+blockquote ul:last-child {
+  margin-bottom: 0;
+}
+
+/* ── 표 (table) ── */
+table {
+  width: 100%;
+  margin: 22px 0;
+  border-collapse: collapse;
+  font-size: var(--book-small-size);
+  line-height: 1.6;
+  border-top: 2px solid var(--theme-accent-mid);
+  border-bottom: 1px solid var(--book-rule);
+}
+
+th {
+  padding: 10px 12px;
+  background: var(--book-table-head);
+  color: var(--book-head-ink);
+  font-weight: 700;
+  border-bottom: 1px solid var(--theme-accent-line);
+  word-break: keep-all;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--book-rule-faint);
+  color: var(--book-ink);
+  word-break: keep-all;
+}
+
+tbody tr:nth-child(even) {
+  background: #faf8f2;
+}
+
+/* ── 코드 상자 (.code-wrap) ── */
+.code-wrap {
+  margin: 22px 0;
+  border: 1px solid var(--code-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(22, 35, 63, 0.04);
+}
+
+.code-label {
+  height: 36px;
+  padding: 0 12px 0 14px;
+  background: #edf2fa;
+  border-bottom: 1px solid #d7e1f2;
+  color: var(--theme-accent-deep);
+  font-size: 12px;
+}
+
+.code-label .copy {
+  height: 25px;
+  padding: 0 10px;
+  border-color: #c5d3ea;
+  background: #fffdf9;
+  color: var(--theme-accent-mid);
+  font-weight: 600;
+}
+
+.code-label .copy:hover:not(:disabled) {
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.code-body {
+  background: var(--code-bg);
+}
+
+pre {
+  padding: 13px 16px 13px 2px;
+  font-size: 13.2px;
+  line-height: var(--code-line);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── 책 그림 (.book-figure) ── */
+.book-figure {
+  margin: 28px 0;
+  padding: 16px 16px 13px;
+  background: #ffffff;
+  border: 1px solid var(--book-rule-soft);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px -10px rgba(22, 35, 63, 0.16);
+}
+
+.book-figure img {
+  border-radius: 6px;
+}
+
+.book-figure img[data-raster] {
+  max-height: 58vh;
+}
+
+.book-figure figcaption {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--book-rule-faint);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--book-caption-ink);
+}
+
+/* ── 하단 장 이동 바 (.chapter-nav) ── */
+.chapter-nav {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--book-rule-faint);
+  gap: 12px;
+}
+
+.chapter-nav button.text {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--book-rule);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--theme-accent-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.chapter-nav button.text:hover:not(:disabled) {
+  background: var(--theme-accent-deep);
+  border-color: var(--theme-accent-deep);
+  color: #fffdf8;
+}
+
+.chapter-nav button.text:disabled {
+  border-color: var(--book-rule-faint);
+  background: #faf8f2;
+  color: #b4b9c5;
+}
+
+.chapter-nav span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--book-muted);
+}
+
+/* 글꼴 라이선스 */
+.license {
+  max-width: var(--book-paper-w);
+  margin: 22px auto 12px;
+  padding: 0 6px;
+}
+
+.license summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: var(--book-muted);
+}
+
+/* =========================================================
+   태블릿 (721px ~ 1100px: iPad 세로/가로, 작은 노트북)
+   ========================================================= */
+@media (max-width: 1100px) {
+  :root {
+    --panel-w: 236px;
+    --book-font-size: 16px;
+    --book-leading: 1.8;
+    --book-h2-size: 26px;
+    --book-h3-size: 19.5px;
+    --book-h4-size: 16.5px;
+    --book-num-size: 52px;
+    --book-paper-pad-y: 36px;
+    --book-paper-pad-x: 34px;
+    --book-reading-pad: 22px 22px 44px;
+  }
+
+  .chapter-num {
+    top: 26px;
+    right: var(--book-paper-pad-x);
+  }
+
+  .chapter > .chapter-num + h2,
+  .chapter > .chapter-num + .review-block > h2 {
+    padding-right: calc(var(--book-num-size) * 1.3);
+  }
+
+  .book-figure {
+    padding: 12px 12px 10px;
+  }
+}
+
+/* 좁은 태블릿 & 모바일에서 표 가로 스크롤 보호 (book CSS의 overflow-wrap: anywhere 덮어쓰기) */
+@media (max-width: 900px) {
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    table-layout: auto;
+    border: 1px solid var(--book-rule-soft);
+    border-top: 2px solid var(--theme-accent-mid);
+    border-radius: 8px;
+  }
+
+  th {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    min-width: 96px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  td {
+    overflow-wrap: normal;
+    word-break: keep-all;
+    min-width: 108px;
+    padding: 9px 12px;
+    font-size: 13.2px;
+  }
+}
+
+/* =========================================================
+   모바일 (<= 720px: 스마트폰 세로/가로)
+   ========================================================= */
+@media (max-width: 720px) {
+  :root {
+    --book-bar-h: 52px;
+    --book-font-size: 15.5px;
+    --book-leading: 1.78;
+    --book-small-size: 13.5px;
+    --book-h2-size: 22.5px;
+    --book-h3-size: 18px;
+    --book-h4-size: 16px;
+    --book-num-size: 40px;
+    --code-line: 20.5px;
+  }
+
+  .book-bar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .toc-toggle {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .book-bar__title {
+    font-size: 14px;
+  }
+
+  /* 모바일 전체 화면 목차 드로어: 터치 영역 확대 */
+  .toc {
+    padding: 16px 14px 32px;
+    z-index: 30;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .toc a {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* 모바일 본문: 여백 낭비 없는 풀블리드 종이 */
+  .reading {
+    padding: 0;
+    background: var(--color-bg);
+  }
+
+  .book-head,
+  .preface,
+  .chapter {
+    margin-bottom: 0;
+    padding: 24px 18px 34px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .chapter-num {
+    top: 20px;
+    right: 18px;
+    font-size: var(--book-num-size);
+  }
+
+  .chapter > .chapter-num + h2,
+  .chapter > .chapter-num + .review-block > h2 {
+    margin: 8px 0 22px;
+    padding: 2px calc(var(--book-num-size) * 1.35) 16px 0;
+  }
+
+  .chapter h3,
+  .chapter > h2:not(.chapter-num + h2),
+  .preface h2 {
+    margin: 2.1em 0 0.7em;
+    padding-left: 11px;
+    border-left-width: 3.5px;
+  }
+
+  /* 요약 박스: 모바일에서 더 깔끔하게 */
+  .book-tip {
+    margin: 0 0 22px;
+    padding: 14px 15px;
+    border-radius: 9px;
+  }
+
+  .book-tip__body,
+  .book-tip__body p,
+  .book-tip__body li {
+    font-size: 13.5px;
+    line-height: 1.62;
+  }
+
+  blockquote {
+    margin: 18px 0;
+    padding: 13px 15px;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  .code-wrap {
+    margin: 18px 0;
+    border-radius: 8px;
+  }
+
+  .code-ln {
+    width: 28px;
+    padding-right: 6px;
+  }
+
+  pre {
+    font-size: 12.2px;
+    padding: 11px 12px 11px 2px;
+  }
+
+  .book-figure {
+    margin: 22px 0;
+    padding: 10px 10px 9px;
+    border-radius: 10px;
+  }
+
+  .book-figure img[data-raster] {
+    max-height: 52vh;
+  }
+
+  .book-figure figcaption {
+    font-size: 12.5px;
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+
+  /* 하단 장 이동: 엄지로 누르기 편한 크기 */
+  .chapter-nav {
+    margin-top: 30px;
+    padding-top: 18px;
+  }
+
+  .chapter-nav button.text {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .license {
+    padding: 0 18px 24px;
+  }
+}
+
+/* 매우 좁은 스마트폰 (<= 390px) */
+@media (max-width: 390px) {
+  .book-head,
+  .preface,
+  .chapter {
+    padding: 20px 14px 30px;
+  }
+
+  .chapter-num {
+    right: 14px;
+    font-size: 34px;
+  }
+
+  .chapter > .chapter-num + h2,
+  .chapter > .chapter-num + .review-block > h2 {
+    font-size: 20.5px;
+    padding-right: 46px;
+  }
+
+  .chapter-nav button.text {
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
+
+/* 인쇄 시 깔끔한 종이 출력 */
+@media print {
+  .book-bar,
+  .toc,
+  .chapter-nav {
+    display: none !important;
+  }
+
+  .reader {
+    display: block;
+    height: auto;
+  }
+
+  .reading {
+    padding: 0;
+    background: #fff;
+  }
+
+  .chapter {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}
