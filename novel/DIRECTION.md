@@ -438,3 +438,20 @@ Claude가 알아 둘 것:
 - https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-inventory/count-types.html
 - https://www.kardex.com/en-us/blog/warehouse-inventory-shrinkage-guide
 - https://umbrex.com/resources/warehouse-management-system-playbook/inventory-accuracy-and-control/
+
+### 화주가 방문하기 전에 센터를 치우는 일 (2026-12-11 조사, 5장)
+
+저자가 "손님 맞을 때 그렇게 청소하는 것이 실제 현장에 있는 일인가"를 물어 조사했다.
+
+- 확인한 것: 화주가 물류센터를 방문하거나 점검하는 일은 흔하고, 그 전에 현장을 미리 돌아보며 정리 상태와 기록을 점검하는 것은 실제로 하는 일이다. 방문 전 점검표가 따로 있을 정도다. 화주는 센터가 깨끗하고 정돈돼 있는지를 일을 얼마나 잘하는지의 신호로 본다. 어둡고 어질러진 창고는 자기 물건을 어떻게 다룰지에 대한 믿음을 깎는다고 한다.
+- 다만 자료들은 한결같이 "방문 직전에 치우는 것"을 좋지 않게 본다. 정리정돈은 날마다 하는 일이어야 하고, 급히 치운 것은 티가 난다고 한다.
+- 확인하지 못한 것: 한국 물류센터의 사례를 다룬 자료는 찾지 못했다. 찾은 것은 대부분 해외 물류 회사와 설비 회사의 글이다.
+- 그래서 5장은 이렇게 고쳤다. 대청소는 없다. 예고 없이 40분 뒤에 온다는 손님을 앞두고 통로에 나와 있던 빈 팔레트만 치운다.
+
+**출처.**
+
+- https://www.cisco-eagle.com/blog/2017/12/13/how-to-prepare-your-warehouse-for-a-client-tour/
+- https://www.mangoapps.com/templates/inspections/warehouse-customer-audit-pre-visit-walk
+- https://cleverence.com/articles/3pl-business/handling-client-audits-and-visits-to-your-3pl-warehouse-8247
+- https://www.fcbco.com/blog/distribution-center-housekeeping
+- https://racklify.com/encyclopedia/3pl-site-visit-checklist-what-to-inspect-during-warehouse-evaluations/
