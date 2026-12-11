@@ -304,3 +304,25 @@ Claude가 알아 둘 것:
 - https://www.shipbob.com/blog/picking-rates/
 - https://pallitegroup.com/us/news/kpis-for-eaches-picking/
 - https://robotomated.com/learn/vs/warehouse-robots-vs-human-pickers
+
+### 3장의 사건들 (2026-12-11 조사)
+
+**물건이 시스템이 아는 칸과 다른 칸에 들어가 있다.**
+
+- 확인한 것: 창고에서 흔한 일이다. 물건을 선반에 넣을 때의 실수, 서두른 반품 처리가 주된 원인이고, 성수기와 경험 없는 단기 인력이 그 가능성을 키운다. 드러나는 과정도 자료와 같다. 피커가 급한 주문을 집으러 갔다가 물건이 없다고 알리고, 그 칸을 세어 보면 비어 있고, 가까운 곳을 뒤지면 나온다.
+- 확인하지 못한 것: "잘못 넣는 사람은 멀리 안 간다. 옆 칸, 윗 칸, 맞은편"이라는 김하늘의 요령은 지어낸 것이다. 찾는 순서를 정리한 자료는 찾지 못했다.
+
+**회사가 운영 사고를 인사위원회에 넘긴다.**
+
+- 확인한 것: 징계 위원회를 여는 통보 기간은 법으로 정해진 것이 없고 회사의 취업규칙을 따른다. 규정이 없어도 소명을 준비할 시간을 줘야 하며 실무에서는 3~7일 이상을 안전하게 본다. 소설에서는 11월 30일에 알리고 12월 22일에 열므로 문제없다.
+- 확인하지 못한 것: 입사 11개월 된 개발자의 운영 사고를 인사위원회에 넘기는 것이 흔한지는 확인하지 못했다. 회사마다 다르다. 이 이야기에서는 팀장이 책임을 피하려고 일을 키운 것으로 읽히게 쓴다.
+
+**그 밖에 지어낸 것.** 결제 뒤 사흘 안에 못 보내면 자동 취소하고 쿠폰을 주는 규정, 단말기에 뜨는 시간당 실적과 재계약 평가, 칸 4만 개, 결품 횟수는 지어냈다.
+
+**출처.**
+
+- https://racklify.com/encyclopedia/what-misplaced-inventory-means-in-a-warehouse-causes-and-early-detection/
+- https://www.supplychainbrain.com/technology/robotics/blog/15868124/seven-common-pick-and-pack-errors-and-how-to-fix-them
+- https://www.shopify.com/blog/inventory-errors
+- https://www.easylaw.go.kr/CSA/template/hwp/csm/514/4-2-3-3/parsed/content.view.html
+- https://www.lawtalk.co.kr/posts/65301
