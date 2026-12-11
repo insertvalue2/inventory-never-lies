@@ -378,3 +378,21 @@ Claude가 알아 둘 것:
 - https://shopify.dev/changelog/posts/adding-idempotency-for-inventory-adjustments-and-refund-mutations
 - https://channeldock.com/en/blogs/logistics-api-idempotency-3pl-integrations/
 - https://dzone.com/articles/prevent-duplicate-api-calls
+
+### 8장의 사건들 (2026-12-11 조사)
+
+**재고 숫자를 고칠 때 사유를 적고 승인을 받게 하는 규정.**
+
+- 확인한 것: 창고 시스템들은 재고를 세어 고칠 때 사유를 반드시 고르게 할 수 있고, 차이가 정해 둔 범위를 넘으면 고침을 보류해 두었다가 관리자가 승인하거나 취소하게 한다. 승인할 때 사진이나 메일 같은 근거를 붙이게 하는 기능도 있다. 그러니 "한 건마다 사유를 적고 센터장 승인을 받는다"는 규정은 있을 법하다.
+- 확인하지 못한 것: 고친 건수를 센터 평가에 넣는다는 것, 꼴찌 센터의 인원이 준다는 것은 자료에서 찾지 못했다. 지어냈다.
+
+**재고 담당이 6년 동안 달마다 혼자 선반을 세어 숫자를 맞춰 왔다.**
+
+- 이 책에서 가장 크게 지어낸 부분이다. 선반을 돌아가며 세는 일 자체는 창고의 정해진 업무다. 한 사람이 아무에게도 알리지 않고 새벽에 수백 건씩 맞춰 왔다는 것은 이야기를 위해 만든 설정이고 사례를 찾지 못했다.
+- "시스템은 없는 물건을 만들어 내기는 잘하고 없애지는 못한다"는 윤서진의 말은 4장과 7장에서 확인한 두 원인에서 끌어낸 것이다.
+
+**출처.**
+
+- https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/reason-codes-for-counting-journals
+- https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/famml/how-cycle-count-approval-tolerances-are-calculated.html
+- https://docs.oracle.com/en/cloud/saas/warehouse-management/25c/owmol/deferred-approval-mode-set-up-in-rf-cycle-count-transactions.html
