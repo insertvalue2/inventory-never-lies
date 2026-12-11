@@ -356,3 +356,7 @@ Claude가 알아 둘 것:
 
 - https://www.mfds.go.kr/webzine/201201/12jan/pdf/17.pdf
 - https://www.easylaw.go.kr/CSA/template/hwp/csm/1301/5-1-1-7/parsed/content.view.html
+
+### 6장의 사건들 (2026-12-11)
+
+따로 조사하지 않았다. 새로 나오는 현장 사건이 없고, 한결이 읽기 권한으로 데이터를 뒤지는 장이다. 프로그램이 묻는 세 가지는 3~5장에서 확인한 사건을 그대로 쓴 것이다. 인사위원회 위원 수, 경고가 1년 뒤 기록에서 지워진다는 것, 감봉과 정직은 지어냈다. 회사마다 규정이 다르다.
