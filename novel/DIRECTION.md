@@ -360,3 +360,21 @@ Claude가 알아 둘 것:
 ### 6장의 사건들 (2026-12-11)
 
 따로 조사하지 않았다. 새로 나오는 현장 사건이 없고, 한결이 읽기 권한으로 데이터를 뒤지는 장이다. 프로그램이 묻는 세 가지는 3~5장에서 확인한 사건을 그대로 쓴 것이다. 인사위원회 위원 수, 경고가 1년 뒤 기록에서 지워진다는 것, 감봉과 정직은 지어냈다. 회사마다 규정이 다르다.
+
+### 7장의 사건들 (2026-12-11 조사)
+
+**연동 프로그램이 같은 소식을 다시 보내 재고가 두 번 잡힌다.**
+
+- 확인한 것: 다시 보내기가 재고의 중복 기록을 만드는 것은 알려진 문제다. 첫 요청이 상대에게 닿았는데 답이 사라진 경우 다시 보내면 같은 것이 한 번 더 만들어진다. 그래서 쇼핑몰 플랫폼은 재고를 받거나 고치는 요청에 "같은 요청임을 알아보는 열쇠"를 붙이도록 요구하게 됐다. 물류 회사의 연동을 다룬 글들도 스캐너가 다시 보낸 소식이 두 번 들어와 재고가 두 배로 잡히는 예를 든다.
+- 확인하지 못한 것: 반품 소식이 두 번 들어온 구체적인 사고 사례는 찾지 못했다. 원작 17장의 사건을 가져왔다. 1초 기다렸다가 다시 보낸다는 것, 143건과 38종은 지어냈다.
+
+**재고 담당이 달마다 새벽에 숫자를 손으로 고친다.**
+
+- 아직 조사하지 않았다. 8장을 쓰기 전에 확인한다. 선반을 세어 숫자를 맞추는 일을 현장에서 어떻게 하는지, 그 기록이 어떻게 남는지 본다.
+
+**출처.**
+
+- https://shopify.dev/changelog/inventory-shipment-receive-mutation-now-supports-idempotency
+- https://shopify.dev/changelog/posts/adding-idempotency-for-inventory-adjustments-and-refund-mutations
+- https://channeldock.com/en/blogs/logistics-api-idempotency-3pl-integrations/
+- https://dzone.com/articles/prevent-duplicate-api-calls
