@@ -396,3 +396,24 @@ Claude가 알아 둘 것:
 - https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/reason-codes-for-counting-journals
 - https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/famml/how-cycle-count-approval-tolerances-are-calculated.html
 - https://docs.oracle.com/en/cloud/saas/warehouse-management/25c/owmol/deferred-approval-mode-set-up-in-rf-cycle-count-transactions.html
+
+### 9장의 사건들 (2026-12-11 조사)
+
+**피커가 망가진 물건을 발견했는데 알릴 단추가 없다.**
+
+- 확인한 것: 요즘 창고 시스템은 피킹 화면에 "파손으로 알림" 단추가 있어서 누르면 사유와 함께 그 물건이 파손품 자리로 옮겨진다. "없음으로 알림"은 그것과 따로 있는 기능이다. 알리지 않은 파손품은 원래 칸에 남아 계속 주문에 잡힌다. 그러니 그 단추가 없는 낡은 시스템에서 소설 같은 일이 생긴다는 것은 앞뒤가 맞는다.
+- 확인하지 못한 것: 피커들이 파손품을 맨 위 칸에 올려 두는 관행은 지어냈다. 사례를 찾지 못했다.
+
+**화주가 물류 회사를 바꾸는 데 걸리는 기간.**
+
+- 확인한 것: 물류 회사를 바꾸는 데는 자료마다 2주에서 12주가 걸린다고 한다. 성수기를 끼고 옮길 때는 8주에서 12주를 잡으라고 권한다. 연말에는 옮기지 말고 1월 이후에 옮기라는 권고가 많다. 11월 4일에 견적을 받아 1월 2일에 시작하는 것은 이 범위 안이다.
+- 출처들은 대부분 물류 회사가 쓴 글이라 기간은 어림값으로 본다.
+
+**그 밖에 지어낸 것.** 한빛로지스, 평택, 견적 금액이 더 비싸다는 것, 하루 멈추면 4만 건이 밀린다는 것, 출고 지연 위약금.
+
+**출처.**
+
+- https://intercom.help/mylogiwa/en/articles/8036330-report-damaged-products-when-picking-mobile
+- https://support.cahoot.ai/hc/en-us/articles/27813396367895-Handling-Damaged-Items-During-Fulfillment-Operations
+- https://redstagfulfillment.com/how-to-switch-3pls/
+- https://www.shipnetwork.com/post/how-late-to-switch-3pl-before-peak
