@@ -78,8 +78,11 @@
 <p>보충 중 부족 → 거부만 하면 현장이 멈춘다. 부족 수량으로 완료하고, 차이를 기록하고, 부족분은 다시 보충하거나 결품으로 넘기는 흐름이 필요하다. 출발지 재고가 왜 틀렸는지도 누군가 확인해야 한다. (윤서진 님께 물어볼 것)</p>
 <p>그리고 하나 더. 토요일 아침 하늘 씨는 무전으로 박스를 받았다. 시스템에는 아무 기록이 없다. 현장이 시스템을 거치지 않고 일을 처리하면, 그 자리에 빠진 요구사항이 있다.</p>
 </blockquote>
-<h3>SDD로 개발할 때 확인할 것</h3>
-<ol>
+<h3>명세 판단 연습</h3>
+<p><strong>피킹 칸에 8개가 있고 4개가 할당돼 있습니다. 이미 진행 중인 보충 작업으로 12개가 옵니다. 최소 수량이 6개일 때 다시 보충해야 할까요?</strong></p>
+<details><summary>판단 근거 보기</summary><p>이 장의 기준으로 보충 판단 수량은 8 − 4 + 12 = 16개입니다. 새 작업을 만들지 않습니다. 곧 도착할 수량을 빼먹으면 같은 칸에 보충 지시가 겹칠 수 있습니다.</p></details>
+<p>관련 점검 항목 · R14-2</p>
+<details><summary>개발자용 명세 점검표 (8개)</summary><ol>
 <li><strong>R14-1</strong> 피킹 칸마다 최소 수량, 최대 수량, 박스 입수량이 기준정보로 있는지 확인합니다. 최대와 최소의 차이가 박스 입수량보다 작으면 등록되지 않아야 합니다.</li>
 <li><strong>R14-2</strong> 보충 판단 수량을 실재고에서 할당재고를 빼고 진행 중인 보충 수량을 더한 값으로 구하는지 봅니다. 이 값이 최소 수량 이하이면 보충 작업을 만들고, 재고 기록이 없는 피킹 칸은 0개로 봐야 합니다.</li>
 <li><strong>R14-3</strong> 보충을 박스 단위로 내리는지 확인합니다. 최소 · 최대 보충은 최대 수량을 넘지 않게 박스 수를 내림하고, 웨이브 기반 보충과 긴급 보충은 부족분을 채우도록 올림해야 합니다.</li>
@@ -88,5 +91,5 @@
 <li><strong>R14-6</strong> 보충 작업에 연결된 피킹 작업이 그 보충이 완료되기 전에 지시되지 않는지 봅니다. 대기 중인 칸은 동선의 뒤쪽으로 보냅니다.</li>
 <li><strong>R14-7</strong> 보충 작업을 긴급, 웨이브 기반, 최소 · 최대 순으로, 같은 종류 안에서는 기한이 이른 것부터 지시하는지 확인합니다. 반장이 이 순서를 바꿀 수 있어야 합니다.</li>
 <li><strong>R14-8</strong> 진행 중인 보충 작업이 취소되지 않는지 봅니다. 꺼낸 재고는 피킹 칸에 넣어 완료하거나 원래 자리로 돌려놓는 별도의 이동으로 처리하고, 완료되거나 취소된 보충은 다시 바뀌지 않아야 합니다.</li>
-</ol>
+</ol></details>
 <nav class="chapter-nav"><button type="button" class="text" data-prev="true" data-href="13.html">← 이전 장</button><span>14 / 28</span><button type="button" class="text" data-next="true" data-href="15.html">다음 장 →</button></nav></section></main></div><script src="../assets/book-6d8228e561daa8ba.js"></script><script src="../assets/player-63b92a2b421910ca.js"></script><script src="../assets/scenes/3ea3021bb303fb20.js"></script><script src="../assets/site-41f7184c9b586b57.js"></script></body></html>

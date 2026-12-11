@@ -57,8 +57,11 @@
 <p>이렇게 나눈 기록으로 답할 수 있는 질문과 아직 답할 수 없는 질문은 다음과 같습니다.</p>
 <table><thead><tr><th>질문</th><th>오늘의 기록으로 답할 수 있나</th></tr></thead><tbody><tr><td>화주는 몇 개를 보낸다고 했나</td><td>예, ASN 줄의 예정 수량</td></tr><tr><td>센터는 몇 개를 받았나</td><td>예, 실적 줄의 합계</td></tr><tr><td>어느 트럭, 어느 도크로 왔나</td><td>예, 입하 기록</td></tr><tr><td>예정 없이 온 트럭이 있었나</td><td>예, ASN이 비어 있는 입하</td></tr><tr><td>20개가 왜 비었나, 파손은 몇 개인가</td><td>아니요, 차이 사유를 적을 곳이 없음</td></tr><tr><td>언제부터 이 물건을 팔 수 있나</td><td>아니요, 아직 재고가 생기지 않았음</td></tr></tbody></table>
 <p>ASN 상태가 &quot;입하&quot;라는 것은 트럭이 왔다는 뜻이지 물건이 맞다는 뜻이 아닙니다. 표의 마지막 두 질문은 6장의 검수와 입고 확정이 답합니다.</p>
-<h3>SDD로 개발할 때 확인할 것</h3>
-<ol>
+<h3>명세 판단 연습</h3>
+<p><strong>입고 예정 정보에 샴푸 100개가 적혀 있고 트럭이 막 도착했습니다. 담당자가 차량 번호를 입력하면 실재고가 몇 개 늘어날까요?</strong></p>
+<p>차량 번호는 도착의 근거이고, 100개는 화주가 예고한 수량입니다. 두 정보만으로 받은 수량을 알 수는 없습니다. 이때 늘어나는 실재고는 0개입니다. 명세에는 차량 도착을 기록하는 일과 재고를 늘리는 일을 따로 적습니다.</p>
+<p>관련 점검 항목 · R5-6</p>
+<details><summary>개발자용 명세 점검표 (8개)</summary><ol>
 <li><strong>R5-1</strong> ASN을 화주와 ASN 번호로 묶어 구분하는지 확인합니다. 같은 화주의 같은 번호는 한 번만 받고, 화주가 다르면 번호가 같아도 서로 다른 ASN으로 받아야 합니다.</li>
 <li><strong>R5-2</strong> ASN의 줄을 줄 번호로 구분하는지 봅니다. 같은 상품이 한 ASN 안에서 여러 줄에 나올 수 있습니다.</li>
 <li><strong>R5-3</strong> 예정 수량을 기준 단위(낱개)로 환산해 보관하는지 확인합니다. 화주가 보낸 예정 수량을 센터가 입고 과정에서 고칠 수 있으면 안 됩니다.</li>
@@ -67,5 +70,5 @@
 <li><strong>R5-6</strong> 입하 등록으로 재고가 생기지 않는지 확인합니다. ASN 상태만 예정에서 입하로 바뀌어야 합니다.</li>
 <li><strong>R5-7</strong> ASN 없이 도착한 물건을 받을지는 화주에게 물어 화주별 규칙으로 정합니다. 허용할 때만 받아 입하로 기록해 보류 구역에 두고, ASN이 들어오면 그 입하를 ASN에 연결하되 실적은 실제로 있는 ASN 줄에만 연결되는지 봅니다.</li>
 <li><strong>R5-8</strong> 봉인 번호가 서류와 다르면 문을 열지 않고 화주와 운송사에 알린 뒤 화주의 판단을 기다리는 절차가 명세에 적혀 있는지 확인합니다.</li>
-</ol>
+</ol></details>
 <nav class="chapter-nav"><button type="button" class="text" data-prev="true" data-href="04.html">← 이전 장</button><span>5 / 28</span><button type="button" class="text" data-next="true" data-href="06.html">다음 장 →</button></nav></section></main></div><script src="../assets/book-6d8228e561daa8ba.js"></script></body></html>

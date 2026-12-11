@@ -69,8 +69,11 @@
 주소가 없는 재고는 저장할 수 없게 만든다.
 코드에서 뜻을 뽑지 말고, 뜻은 속성에 둔다.</p>
 </blockquote>
-<h3>SDD로 개발할 때 확인할 것</h3>
-<ol>
+<h3>명세 판단 연습</h3>
+<p><strong>“재고를 등록할 때 선반 주소를 확인한다.” 막 검수를 마친 팔레트가 아직 입고장 바닥에 있다면 어디에 기록할까요?</strong></p>
+<p>물건이 있는 자리부터 짚습니다. 선반에 올리기 전에도 입고장의 재고를 찾을 수 있어야 합니다. 이 센터는 입고장에도 로케이션을 둡니다. 따라서 검사할 조건은 ‘선반 형식인가?’보다 ‘센터가 등록한 자리인가?’입니다.</p>
+<p>관련 점검 항목 · R4-4</p>
+<details><summary>개발자용 명세 점검표 (8개)</summary><ol>
 <li><strong>R4-1</strong> 재고가 로케이션 마스터에 등록된 로케이션에만 있을 수 있는지 확인합니다. 등록되지 않은 주소로는 재고를 만들 수도 옮길 수도 없어야 합니다.</li>
 <li><strong>R4-2</strong> 선반 칸의 로케이션 코드가 한 가지 형식(존-통로-랙-단-칸)만 쓰는지 봅니다. 가상 로케이션은 이 형식을 따르지 않아도 정상 주소로 받아야 합니다.</li>
 <li><strong>R4-3</strong> 시스템이 로케이션 코드를 잘라 뜻을 읽고 있지 않은지 확인합니다. 유형, 존, 용량, 혼적 허용, 사용 여부는 로케이션 마스터의 속성으로 판단해야 합니다.</li>
@@ -79,5 +82,5 @@
 <li><strong>R4-6</strong> 혼적을 허용하지 않는 로케이션에 한 가지 상품만 두는지 확인합니다.</li>
 <li><strong>R4-7</strong> 사용 안 함으로 바꾼 로케이션에 물건을 새로 넣지 않는지 봅니다. 로케이션은 지우지 않고 사용 여부만 바꿔야 합니다.</li>
 <li><strong>R4-8</strong> 재고를 센터, 화주, 상품, 로케이션이 같으면 한 줄로 세는지 확인합니다. 같은 칸에 같은 상품이 더 들어오면 그 줄의 수량이 늘어야 합니다.</li>
-</ol>
+</ol></details>
 <nav class="chapter-nav"><button type="button" class="text" data-prev="true" data-href="03.html">← 이전 장</button><span>4 / 28</span><button type="button" class="text" data-next="true" data-href="05.html">다음 장 →</button></nav></section></main></div><script src="../assets/book-6d8228e561daa8ba.js"></script></body></html>

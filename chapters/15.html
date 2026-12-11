@@ -70,8 +70,11 @@
 <blockquote>
 <p>버려진 라벨마다 사유가 있다. 바구니가 아니라 기록에 남겨야 한다.</p>
 </blockquote>
-<h3>SDD로 개발할 때 확인할 것</h3>
-<ol>
+<h3>명세 판단 연습</h3>
+<p><strong>패킹대에서 주문과 다른 상품을 한 번 스캔한 뒤 올바른 상품을 스캔했습니다. 명세에 ‘스캔할 때마다 확인 수량 1 증가’라고 쓰면 무엇이 잘못될까요?</strong></p>
+<details><summary>판단 근거 보기</summary><p>거절된 스캔까지 세면 박스 안에 없는 상품이 검수를 통과할 수 있습니다. 주문과 일치해 승인된 스캔만 수량에 반영하고, 필요한 수량이 확인된 뒤 송장을 발행합니다.</p></details>
+<p>관련 점검 항목 · R15-5</p>
+<details><summary>개발자용 명세 점검표 (8개)</summary><ol>
 <li><strong>R15-1</strong> 부피 합, 무게 합, 가장 긴 변 세 조건을 통과한 박스 가운데 가장 작은 박스를 추천하는지 확인합니다. 작업자가 추천된 박스를 바꿀 수 있어야 합니다.</li>
 <li><strong>R15-2</strong> 맞는 박스가 없거나 상품의 규격, 무게가 비어 있을 때 추천을 비워 두지 않고 그 사실을 알리는지 봅니다. 맞는 박스가 없는 주문은 분할 포장으로 넘어가야 합니다.</li>
 <li><strong>R15-3</strong> 화주, 받는 사람, 주소, 택배사, 보관 온도를 주문 줄마다 따져 다섯 가지가 모두 같은 줄만 한 박스에 담는지 확인합니다. 화주가 다른 상품은 어떤 경우에도 한 박스에 담기면 안 됩니다.</li>
@@ -80,5 +83,5 @@
 <li><strong>R15-6</strong> 박스마다 어느 주문의 어느 줄, 어느 LOT가 몇 개 들었는지 기록하는지 봅니다. 주문의 패킹 완료는 박스 내품 수량의 합이 주문 수량과 같은지로 판단합니다.</li>
 <li><strong>R15-7</strong> 박스 하나에 유효한 송장이 하나뿐인지 확인합니다. 박스나 내품이 바뀌면 이전 송장 무효와 새 번호 발행이 함께 되거나 함께 안 되어야 합니다.</li>
 <li><strong>R15-8</strong> 무효가 된 송장이 지워지지 않고 사유와 시각이 남으며, 다시 출력되지 않는지 봅니다. 택배사에 넘어간 박스의 송장은 창고에서 재출력, 재발행, 취소할 수 없어야 합니다.</li>
-</ol>
+</ol></details>
 <nav class="chapter-nav"><button type="button" class="text" data-prev="true" data-href="14.html">← 이전 장</button><span>15 / 28</span><button type="button" class="text" data-next="true" data-href="16.html">다음 장 →</button></nav></section></main></div><script src="../assets/book-6d8228e561daa8ba.js"></script></body></html>
