@@ -342,3 +342,17 @@ Claude가 알아 둘 것:
 - https://racklify.com/encyclopedia/what-is-a-case-pack-discrepancy/
 - https://docs.oracle.com/en/cloud/saas/warehouse-management/25c/owmol/screen-flow-when-confirm-uom-qty-is-configured-as-do-not-prompt.html
 - https://community.oracle.com/netsuite/english/discussion/4213116/how-do-you-handle-case-pack-and-unit-of-measure-changes-on-items
+
+### 5장의 사건들 (2026-12-11 조사)
+
+**사용기한이 얼마 안 남은 화장품은 출고하지 않는다는 계약 조건.**
+
+- 확인한 것: 화장품법은 사용기한을 정의하고 제품에 사용기한이나 개봉 후 사용기간을 표시하게 한다. 샴푸에 기한이 적혀 있는 것은 사실에 맞는다.
+- 확인하지 못한 것: "여섯 달 안 남으면 출고하지 않는다"는 기준은 법에 있지 않고 화주와 맺는 계약이나 내부 지침에서 정하는 것으로 보인다. 화장품에 실제로 그런 조건을 두는 사례는 찾지 못했다. 원작 2장은 건강기능식품의 조건으로 다뤘다. 여섯 달과 7조 3항은 지어냈다.
+
+**그 밖에 지어낸 것.** 화주 본부장의 예고 없는 방문, 상품 312종, 차승우의 통화.
+
+**출처.**
+
+- https://www.mfds.go.kr/webzine/201201/12jan/pdf/17.pdf
+- https://www.easylaw.go.kr/CSA/template/hwp/csm/1301/5-1-1-7/parsed/content.view.html
