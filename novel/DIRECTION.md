@@ -326,3 +326,19 @@ Claude가 알아 둘 것:
 - https://www.shopify.com/blog/inventory-errors
 - https://www.easylaw.go.kr/CSA/template/hwp/csm/514/4-2-3-3/parsed/content.view.html
 - https://www.lawtalk.co.kr/posts/65301
+
+### 4장의 사건들 (2026-12-11 조사)
+
+**상자에 든 수량이 바뀌었는데 기준정보가 그대로여서 재고가 부풀려진다.**
+
+- 확인한 것: 상품 기준정보의 "상자당 수량"이 공급사의 실제 포장과 달라서 생기는 불일치는 이름이 붙어 있을 만큼 알려진 문제다. 원인으로 기준정보의 낡은 값이 꼽히고, 공급사 규격과 기준정보를 맞춰 두라는 권고가 있다. 공급사가 상자 크기를 6개에서 4개로 바꾼 뒤 수량이 꼬였다는 사용자의 글도 있다. 받는 화면에서 상자당 수량을 바꿔도 기준정보에는 반영되지 않는다는 창고 시스템 문서도 있다.
+- 확인하지 못한 것: 이 불일치가 "없는 재고"로 쌓여 가는 과정을 처음부터 끝까지 다룬 자료는 찾지 못했다. 부분들을 이어 붙인 것은 추론이다. 원작 3장에 같은 사건이 있다.
+- 낱개로 받으면 시스템이 곱하지 않는다는 해결은 지어냈다. 창고 시스템이 여러 단위로 받을 수 있다는 것은 일반적이다.
+
+**그 밖에 지어낸 것.** 기준정보를 고치려면 화주의 승인이 필요하고 이틀이 걸린다는 것, 재입고 알림 3,000명, 박만석이 팔레트를 보고 3초 만에 세는 것은 지어냈다. "까대기"는 상자를 손으로 싣고 내리는 일을 가리키는 현장 말로 알고 썼고 따로 확인하지 않았다.
+
+**출처.**
+
+- https://racklify.com/encyclopedia/what-is-a-case-pack-discrepancy/
+- https://docs.oracle.com/en/cloud/saas/warehouse-management/25c/owmol/screen-flow-when-confirm-uom-qty-is-configured-as-do-not-prompt.html
+- https://community.oracle.com/netsuite/english/discussion/4213116/how-do-you-handle-case-pack-and-unit-of-measure-changes-on-items
