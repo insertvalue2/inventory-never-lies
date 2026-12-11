@@ -172,7 +172,8 @@ novel/
 ├── drafts/
 │   └── 01-test-fable.md   1장 시험작. 목소리의 기준
 └── chapters/
-    ├── 01.md         장마다 마크다운 파일 하나 (아직 없음)
+    ├── 01.md         장마다 마크다운 파일 하나
+    ├── 02.md
     └── ...
 ```
 
@@ -278,3 +279,28 @@ Claude가 알아 둘 것:
 | 4권. 구현 | WMS를 실제 코드로 만든다. | 직접 만드는 경험. | 아직 없음. 저자가 나중에 정한다. |
 
 소설은 1권에서 끝나지만, 2권부터는 소설의 사건을 예로 끌어 쓸 수 있다. "한결의 열네 줄이 왜 사고였는지"를 2권은 개념으로, 3권은 설계로, 4권은 코드로 다시 본다.
+
+### 2장의 사건들 (2026-12-11 조사)
+
+**같은 상품을 두 화주가 한 센터에 맡긴다. 작업자가 다른 화주의 물건을 집을 수 있다.**
+
+- 확인한 것: 여러 고객사의 물건을 한 창고에 두는 물류 회사에서는 고객사끼리 상품 번호가 겹치는 일이 있고, 시스템이 고객사별로 물건을 구분해야 한다고 창고 시스템 문서들이 설명한다. 고객사 구분 없이 스캔하면 단말기가 틀린 물건을 받아 준다는 경고도 있다. 고객사의 물건은 계약으로 허락하지 않는 한 섞지 않는 것이 기본이다.
+- 확인하지 못한 것: "어차피 같은 물건"이라며 다른 화주의 물건을 내보내 월말에 터진 구체적인 사고 사례는 찾지 못했다. 원작 2장에 있던 사건을 가져온 것이다.
+
+**피커가 한 시간에 집는 횟수.**
+
+- 확인한 것: 손으로 집는 작업은 자료마다 한 시간에 60~150번 정도로 본다. 새로 온 사람은 익숙한 사람의 60% 안팎이다. 그래서 김하늘 140번, 한결의 일요일 61번으로 잡았다.
+- 한결의 첫 시간 23번은 자료보다 훨씬 낮다. 처음 해 보는 개발자가 헤매는 것을 보여 주려고 일부러 낮게 잡았다.
+
+**무거운 물건을 먼저 담도록 피킹 순서를 정한다.**
+
+- 따로 조사하지 않았다. 현장에서 흔한 원칙으로 알고 쓴 것이라 나중에 확인한다.
+
+**출처.**
+
+- https://www.ibm.com/docs/SS6PEW_10.0.0/productconcepts/c_ModelExample2Third-PartyLogisticsCompany.html
+- https://docs.oracle.com/cd/E26401_01/doc.122/e48828/T210618T565544.htm
+- https://cleverence.com/articles/3pl-business/managing-multiple-clients-in-one-warehouse-without-mix-ups-4827
+- https://www.shipbob.com/blog/picking-rates/
+- https://pallitegroup.com/us/news/kpis-for-eaches-picking/
+- https://robotomated.com/learn/vs/warehouse-robots-vs-human-pickers
